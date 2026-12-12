@@ -122,7 +122,8 @@ public class ConsumptionFixedPropensitiesOOIWWithPersistency extends AbstractStr
 		double priceExpectation=household.getExpectation(consPriceExpectationID).getExpectation();
 		double pastConsumption=household.getPassedValue(pastConsumptionId, 1);
 		double netIncome=household.getNetIncome();
-		double netWealth=household.getNetWealth();
+		// The deposit interest and the dividends in the gross income are already in the net wealth.
+		double netWealth=household.getNetWealth()-household.getGrossIncome()+(household.isEmployed()?household.getWage():0);
 		double demand=persistency*pastConsumption+(1-persistency)*(propensityOOI*(netIncome/priceExpectation)+propensityOOW*(netWealth/priceExpectation));
 		return demand;
 	}
