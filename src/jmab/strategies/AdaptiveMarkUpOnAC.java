@@ -52,7 +52,7 @@ MarkupPricingStrategy {
 		double referenceVariable= seller.getReferenceVariableForPrice();
 		double price = seller.getPrice();
 		double previousLowerBound=price/(1+markUp);
-		if(referenceVariable>threshold){
+		if(!Double.isFinite(referenceVariable) || referenceVariable>threshold){
 			markUp-=(adaptiveParameter*markUp*distribution.nextDouble());
 		}else{
 			markUp+=(adaptiveParameter*markUp*distribution.nextDouble());
